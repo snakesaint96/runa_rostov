@@ -1,0 +1,10 @@
+Поместите в эту папку логотип, фон и фото зон:
+- runa-logo.png (логотип RUNA CYBER CLUB — треугольник с клавиатурой и наушниками)
+- hero-chrome.jpg / hero-chrome.mp4 (фон с хромовой скульптурой)
+- zone-solo.jpg
+- zone-hype.jpg
+- zone-squad.jpg
+- zone-duo.jpg
+- zone-trio.jpg
+- zone-bootcamp.jpg
+- zone-ps5.jpg
