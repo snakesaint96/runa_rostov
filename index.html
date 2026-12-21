@@ -36,7 +36,7 @@
 
       <div class="header__actions">
         <a href="tel:+79336666687" class="header__phone">+7 (933) 666-66-87</a>
-        <a href="#booking" class="btn btn--glass btn--sm">Забронировать</a>
+        <a href="tel:+79336666687" class="btn btn--glass btn--sm" aria-label="Позвонить в клуб RUNA по телефону +7 (933) 666-66-87">Позвонить</a>
         <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
           <span></span>
           <span></span>
@@ -456,78 +456,120 @@
       </div>
     </section>
 
-    <!-- Booking Section -->
+    <!-- Booking & SmartGamer Section -->
     <section class="section" id="booking">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__eyebrow">Онлайн-заявка</span>
-          <h2 class="section__title">Бронирование</h2>
-          <p class="section__desc">Оставьте заявку, и мы подтвердим свободные места по телефону +7 (933) 666-66-87.</p>
+          <span class="section__eyebrow">Платформа SmartGamer</span>
+          <h2 class="section__title">Регистрация и приложение</h2>
+          <p class="section__desc">Онлайн-регистрация в клубе RUNA и управление игровым аккаунтом проходят через платформу SmartGamer.</p>
         </div>
 
-        <form class="booking-form glass-card reveal" id="bookingForm" novalidate>
-          <div class="form-grid">
-            <div class="field">
-              <label for="name" class="field__label">Имя *</label>
-              <input type="text" id="name" name="name" class="field__input" placeholder="Александр" required />
-              <span class="field__error"></span>
-            </div>
-
-            <div class="field">
-              <label for="phone" class="field__label">Телефон *</label>
-              <input type="tel" id="phone" name="phone" class="field__input" placeholder="+7 (___) ___-__-__" required />
-              <span class="field__error"></span>
-            </div>
-
-            <div class="field">
-              <label for="zone" class="field__label">Выбор зоны *</label>
-              <select id="zone" name="zone" class="field__input field__select" required>
-                <option value="" disabled selected>Выберите зону</option>
-                <option value="Bootcamp">Bootcamp</option>
-                <option value="Squad Zone">Squad Zone</option>
-                <option value="Duo/Trio">Duo/Trio</option>
-                <option value="Hype">Hype</option>
-                <option value="Solo Room">Solo Room</option>
-                <option value="PS5">PS5</option>
-              </select>
-              <span class="field__error"></span>
-            </div>
-
-            <div class="field">
-              <label for="datetime" class="field__label">Дата и время *</label>
-              <input type="datetime-local" id="datetime" name="datetime" class="field__input" required />
-              <span class="field__error"></span>
-            </div>
-
-            <div class="field">
-              <label for="duration" class="field__label">Длительность *</label>
-              <select id="duration" name="duration" class="field__input field__select" required>
-                <option value="1 час">1 час</option>
-                <option value="ночь">Ночь</option>
-                <option value="4 часа">4 часа</option>
-                <option value="6 часов">6 часов</option>
-                <option value="24 часа">24 часа</option>
-              </select>
-              <span class="field__error"></span>
-            </div>
-
-            <div class="field">
-              <label for="guests" class="field__label">Количество человек *</label>
-              <input type="number" id="guests" name="guests" class="field__input" min="1" max="20" value="1" required />
-              <span class="field__error"></span>
-            </div>
-
-            <div class="field field--full">
-              <label for="comment" class="field__label">Комментарий</label>
-              <textarea id="comment" name="comment" class="field__input field__textarea" rows="3" placeholder="Пожелания по местам, играм или акциям..."></textarea>
+        <div class="smartgamer-box glass-card reveal">
+          <div class="smartgamer-box__qr-col">
+            <div class="qr-template" aria-label="Шаблон QR-кода для регистрации на платформе SmartGamer">
+              <!-- PLACEHOLDER: замените SVG-шаблон QR-кода на актуальный QR-код регистрации SmartGamer -->
+              <svg class="qr-template__svg" viewBox="0 0 180 180" role="img" aria-label="QR-код SmartGamer">
+                <rect x="6" y="6" width="168" height="168" rx="14" fill="rgba(12, 11, 12, 0.85)" stroke="rgba(224, 195, 188, 0.35)" stroke-width="2" />
+                <!-- Top-left finder -->
+                <rect x="20" y="20" width="42" height="42" rx="6" fill="none" stroke="#e0c3bc" stroke-width="5" />
+                <rect x="31" y="31" width="20" height="20" rx="3" fill="#e0c3bc" />
+                <!-- Top-right finder -->
+                <rect x="118" y="20" width="42" height="42" rx="6" fill="none" stroke="#e0c3bc" stroke-width="5" />
+                <rect x="129" y="31" width="20" height="20" rx="3" fill="#e0c3bc" />
+                <!-- Bottom-left finder -->
+                <rect x="20" y="118" width="42" height="42" rx="6" fill="none" stroke="#e0c3bc" stroke-width="5" />
+                <rect x="31" y="129" width="20" height="20" rx="3" fill="#e0c3bc" />
+                <!-- Geometric data modules -->
+                <rect x="74" y="22" width="10" height="10" rx="2" fill="#c9a8a1" />
+                <rect x="92" y="22" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="74" y="40" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="22" y="74" width="10" height="10" rx="2" fill="#c9a8a1" />
+                <rect x="40" y="74" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="58" y="84" width="10" height="10" rx="2" fill="#b38e87" />
+                <rect x="76" y="76" width="28" height="28" rx="6" fill="rgba(201, 168, 161, 0.14)" stroke="#e0c3bc" stroke-width="2" />
+                <polygon points="90,82 97,94 83,94" fill="#e0c3bc" />
+                <rect x="118" y="76" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="136" y="76" width="10" height="10" rx="2" fill="#c9a8a1" />
+                <rect x="148" y="92" width="12" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="74" y="118" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="92" y="128" width="12" height="12" rx="2" fill="#c9a8a1" />
+                <rect x="118" y="118" width="10" height="10" rx="2" fill="#b38e87" />
+                <rect x="136" y="128" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="118" y="146" width="14" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="142" y="146" width="16" height="10" rx="2" fill="#c9a8a1" />
+              </svg>
+              <span class="qr-template__caption">QR-шаблон • SmartGamer RUNA</span>
             </div>
           </div>
 
-          <div class="booking-form__footer">
-            <button type="submit" class="btn btn--primary btn--lg" id="submitBtn">Отправить бронь</button>
-            <p class="booking-form__hint">Нажимая кнопку, вы соглашаетесь на обработку контактных данных для подтверждения брони.</p>
+          <div class="smartgamer-box__info-col">
+            <div class="smartgamer-brand">
+              <img src="assets/images/smartgamer-logo-runa.png" alt="Логотип SmartGamer в стиле RUNA" class="smartgamer-brand__logo" />
+              <div>
+                <span class="smartgamer-brand__eyebrow">Официальная платформа клуба</span>
+                <h3 class="smartgamer-brand__title">SmartGamer × RUNA</h3>
+              </div>
+            </div>
+
+            <p class="smartgamer-box__desc">
+              Сканируйте QR-код или перейдите по ссылке для регистрации аккаунта в клубе RUNA на платформе SmartGamer.
+            </p>
+
+            <ul class="smartgamer-features">
+              <li>
+                <span class="smartgamer-features__dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Бронь</strong>
+                  <p>Выбор свободных ПК и комнат (Solo, Hype, Squad, Duo/Trio, Bootcamp, PS5) на нужное время.</p>
+                </div>
+              </li>
+              <li>
+                <span class="smartgamer-features__dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Пополнение баланса</strong>
+                  <p>Быстрое пополнение счёта и контроль бонусных начислений перед сессией или в клубе.</p>
+                </div>
+              </li>
+              <li>
+                <span class="smartgamer-features__dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Акции</strong>
+                  <p>Доступ к действующим спецпредложениям, бонусам на пополнение и клубным акциям.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="smartgamer-actions">
+              <!-- PLACEHOLDER: замените href="#" на актуальную ссылку регистрации RUNA на платформе SmartGamer -->
+              <a href="#" class="btn btn--primary btn--lg" data-smartgamer-link="registration">Ссылка на эту страницу</a>
+            </div>
+
+            <div class="store-badges" aria-label="Скачать приложение SmartGamer">
+              <!-- PLACEHOLDER: замените href="#" на актуальную ссылку на приложение SmartGamer в Google Play -->
+              <a href="#" class="store-badge" data-smartgamer-link="google-play" aria-label="Скачать SmartGamer в Google Play">
+                <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.2l-.1.1zm11.8 11.8-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2l-3.5 1.9-.1 0zm.1-.1L4.6 21.8c.4.4 1.1.5 1.9 0l9-5.1-3.1-3.1zm0-4.2 3.1-3.1-9-5.1c-.8-.5-1.5-.4-1.9 0l10.9 8.2z" />
+                </svg>
+                <span class="store-badge__text">
+                  <small>Доступно в</small>
+                  <strong>Google Play</strong>
+                </span>
+              </a>
+
+              <!-- PLACEHOLDER: замените href="#" на актуальную ссылку на приложение SmartGamer в App Store -->
+              <a href="#" class="store-badge" data-smartgamer-link="app-store" aria-label="Скачать SmartGamer в App Store">
+                <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M16.7 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.8-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.3.7 1 1.5 2.1 2.6 2 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.8-2.2-3.4zM14.5 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z" />
+                </svg>
+                <span class="store-badge__text">
+                  <small>Загрузите в</small>
+                  <strong>App Store</strong>
+                </span>
+              </a>
+            </div>
           </div>
-        </form>
+        </div>
       </div>
     </section>
 
