@@ -290,8 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------------- Booking Form Validation & Toast ---------------- */
-  const form = document.getElementById("bookingForm");
+  /* ---------------- Toast & SmartGamer Link Handlers ---------------- */
   const toast = document.getElementById("toast");
   const toastTitle = document.getElementById("toastTitle");
   const toastText = document.getElementById("toastText");
@@ -311,37 +310,30 @@ document.addEventListener("DOMContentLoaded", () => {
     toastClose.addEventListener("click", () => toast.classList.remove("is-visible"));
   }
 
-  if (form) {
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      let valid = true;
+  const smartgamerMessages = {
+    registration: {
+      title: "Ссылка SmartGamer",
+      text: "Подставьте актуальный URL регистрации клуба RUNA на платформе SmartGamer в атрибуте href.",
+    },
+    "google-play": {
+      title: "Google Play",
+      text: "Подставьте ссылку на приложение SmartGamer в Google Play в атрибуте href.",
+    },
+    "app-store": {
+      title: "App Store",
+      text: "Подставьте ссылку на приложение SmartGamer в App Store в атрибуте href.",
+    },
+  };
 
-      const requiredFields = form.querySelectorAll("[required]");
-      requiredFields.forEach((field) => {
-        const errorEl = field.parentElement?.querySelector(".field__error");
-        let fieldValid = field.value.trim() !== "";
-        if (field.id === "phone") {
-          fieldValid = field.value.replace(/\D/g, "").length === 11;
-        }
-        field.classList.toggle("is-invalid", !fieldValid);
-        if (errorEl) {
-          errorEl.textContent = fieldValid ? "" : "Заполните поле корректно";
-        }
-        if (!fieldValid) valid = false;
-      });
-
-      if (!valid) return;
-
-      const name = form.name.value.trim();
-      const zone = form.zone.value;
-      const duration = form.duration.value;
-
-      showToast(
-        "Заявка сформирована!",
-        `${name}, ждём вас в зоне ${zone} (${duration}). Подтвердим бронь по телефону +7 (933) 666-66-87.`
-      );
-      form.reset();
+  document.querySelectorAll("[data-smartgamer-link]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      const href = el.getAttribute("href");
+      if (!href || href === "#") {
+        e.preventDefault();
+        const key = el.dataset.smartgamerLink;
+        const msg = smartgamerMessages[key] || smartgamerMessages.registration;
+        showToast(msg.title, msg.text);
+      }
     });
-  }
+  });
 });
-
