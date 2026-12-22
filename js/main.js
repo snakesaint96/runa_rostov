@@ -336,4 +336,522 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  /* ---------------- Branch Switcher (Ворошиловский, 80 / Станиславского, 132) ---------------- */
+  const zonesGrid = document.getElementById("zonesGrid");
+  const hourlyGrid = document.getElementById("hourlyGrid");
+  const packagesGrid = document.getElementById("packagesGrid");
+  const defaultZonesHTML = zonesGrid ? zonesGrid.innerHTML : "";
+  const defaultHourlyHTML = hourlyGrid ? hourlyGrid.innerHTML : "";
+  const defaultPackagesHTML = packagesGrid ? packagesGrid.innerHTML : "";
+
+  const stanislavskogoZonesHTML = `
+          <!-- STANDART PREMIUM -->
+          <article class="zone-card glass-card reveal is-visible">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">Старт</span>
+                <h3 class="zone-card__title">STANDART PREMIUM</h3>
+              </div>
+              <span class="zone-card__price">150 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Комфортная игровая зона на RTX 5060 Ti и мониторах 380Hz Runa Tech 27'.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>RTX 5060 Ti</strong></li>
+              <li><span>Процессор</span><strong>i5-14600KF</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>380Hz Runa Tech 27&apos;</strong></li>
+              <li><span>Кресло</span><strong>Anda Seat Kaiser 3XL</strong></li>
+              <li><span>Клавиатура</span><strong>Logitech G413 TKL SE</strong></li>
+              <li><span>Мышь</span><strong>Logitech G Pro Hero Wireless</strong></li>
+              <li><span>Наушники</span><strong>Logitech G Pro X</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Standart Premium">Забронировать</a>
+          </article>
+
+          <!-- OLYMP DEAD -->
+          <article class="zone-card glass-card reveal is-visible">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">540Hz</span>
+                <h3 class="zone-card__title">OLYMP DEAD</h3>
+              </div>
+              <span class="zone-card__price">200 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Киберспортивный сетап с RTX 5060 Ti и плавным монитором 540Hz Runa Tech 27'.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>RTX 5060 Ti</strong></li>
+              <li><span>Процессор</span><strong>i5-14600KF</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>540Hz Runa Tech 27&apos;</strong></li>
+              <li><span>Кресло</span><strong>Anda Seat Kaiser 3XL</strong></li>
+              <li><span>Клавиатура</span><strong>Logitech G413 TKL SE</strong></li>
+              <li><span>Мышь</span><strong>Logitech G Pro Hero Wireless</strong></li>
+              <li><span>Наушники</span><strong>Logitech G Pro X</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Olymp Dead">Забронировать</a>
+          </article>
+
+          <!-- SQUAD ZONE -->
+          <article class="zone-card glass-card reveal is-visible">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">Компания</span>
+                <h3 class="zone-card__title">SQUAD ZONE</h3>
+              </div>
+              <span class="zone-card__price">250 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Просторная зона для игры с друзьями на RTX 5060 Ti и 540Hz с выгодными пакетами.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>RTX 5060 Ti</strong></li>
+              <li><span>Процессор</span><strong>i5-14600KF</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>540Hz Runa Tech 27&apos;</strong></li>
+              <li><span>Кресло</span><strong>Anda Seat Kaiser 3XL</strong></li>
+              <li><span>Клавиатура</span><strong>Logitech G413 TKL SE</strong></li>
+              <li><span>Мышь</span><strong>Logitech G Pro Hero Wireless</strong></li>
+              <li><span>Наушники</span><strong>Logitech G Pro X</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Squad Zone">Забронировать</a>
+          </article>
+
+          <!-- KILLER FPS -->
+          <article class="zone-card glass-card reveal is-visible">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">RTX 5070 Ti</span>
+                <h3 class="zone-card__title">KILLER FPS</h3>
+              </div>
+              <span class="zone-card__price">300 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Максимальный FPS в шутерах: связка RTX 5070 Ti, 7600X3D и 540Hz.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>RTX 5070 Ti</strong></li>
+              <li><span>Процессор</span><strong>7600X3D</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>540Hz Runa Tech 27&apos;</strong></li>
+              <li><span>Кресло</span><strong>Anda Seat Kaiser 3XL</strong></li>
+              <li><span>Клавиатура</span><strong>Gravastar Mercury K1</strong></li>
+              <li><span>Мышь</span><strong>Logitech Superlight 2</strong></li>
+              <li><span>Наушники</span><strong>Logitech G Pro X 2 Wireless</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Killer FPS">Забронировать</a>
+          </article>
+
+          <!-- HYPE -->
+          <article class="zone-card glass-card reveal is-visible">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">VIP</span>
+                <h3 class="zone-card__title">HYPE</h3>
+              </div>
+              <span class="zone-card__price">300 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Повышенный комфорт и флагманское железо для долгих игровых сессий.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>RTX 5070 Ti</strong></li>
+              <li><span>Процессор</span><strong>7600X3D</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>540Hz Runa Tech 27&apos;</strong></li>
+              <li><span>Кресло</span><strong>Anda Seat Kaiser 3XL</strong></li>
+              <li><span>Клавиатура</span><strong>Gravastar Mercury K1</strong></li>
+              <li><span>Мышь</span><strong>Logitech Superlight 2</strong></li>
+              <li><span>Наушники</span><strong>Logitech G Pro X 2 Wireless</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Hype">Забронировать</a>
+          </article>
+
+          <!-- PS5 ROOMS -->
+          <article class="zone-card glass-card reveal is-visible">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">Console Lounge</span>
+                <h3 class="zone-card__title">PS5 ROOMS</h3>
+              </div>
+              <span class="zone-card__price">350 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Лаунж-комнаты с PlayStation 5 и большим экраном 4K 86&quot; дюймов.</p>
+            <ul class="specs-list">
+              <li><span>Экран</span><strong>4K 86&quot; дюймов</strong></li>
+              <li><span>Консоль</span><strong>PlayStation 5</strong></li>
+              <li><span>Геймпады</span><strong>DualSense</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="PS5 Rooms">Забронировать</a>
+          </article>
+
+          <!-- КИНОТЕАТР DOLBY ATMOS -->
+          <article class="zone-card glass-card reveal is-visible">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">Кинозал</span>
+                <h3 class="zone-card__title">КИНОТЕАТР DOLBY ATMOS</h3>
+              </div>
+              <span class="zone-card__price">1500 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Приватный кинозал с объёмным звуком Dolby Atmos для компании.</p>
+            <ul class="specs-list">
+              <li><span>Звук</span><strong>Dolby Atmos</strong></li>
+              <li><span>Тариф ночь (23:00–08:00)</span><strong>5000 ₽</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Кинотеатр Dolby Atmos">Забронировать</a>
+          </article>
+  `;
+
+  const stanislavskogoHourlyHTML = `
+            <div class="price-card glass-card reveal is-visible">
+              <div class="price-card__head"><h3>Standart Premium</h3><span class="price-card__badge">Старт</span></div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>150 ₽</strong></li>
+                <li><span>Ночь (23:00–08:00)</span><strong>650 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Standart Premium">Забронировать</a>
+            </div>
+            <div class="price-card glass-card reveal is-visible">
+              <div class="price-card__head"><h3>Olymp Dead</h3><span class="price-card__badge">540Hz</span></div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>200 ₽</strong></li>
+                <li><span>Ночь (23:00–08:00)</span><strong>1000 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Olymp Dead">Забронировать</a>
+            </div>
+            <div class="price-card glass-card reveal is-visible">
+              <div class="price-card__head"><h3>Squad Zone</h3><span class="price-card__badge">Компания</span></div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>250 ₽</strong></li>
+                <li><span>Ночь (23:00–08:00)</span><strong>1200 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Squad Zone">Забронировать</a>
+            </div>
+            <div class="price-card glass-card reveal is-visible">
+              <div class="price-card__head"><h3>Killer FPS</h3><span class="price-card__badge">RTX 5070 Ti</span></div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>300 ₽</strong></li>
+                <li><span>Ночь (23:00–08:00)</span><strong>1500 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Killer FPS">Забронировать</a>
+            </div>
+            <div class="price-card glass-card reveal is-visible">
+              <div class="price-card__head"><h3>Hype</h3><span class="price-card__badge">VIP</span></div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>300 ₽</strong></li>
+                <li><span>Ночь (23:00–08:00)</span><strong>1500 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Hype">Забронировать</a>
+            </div>
+            <div class="price-card glass-card reveal is-visible">
+              <div class="price-card__head"><h3>PS5 Rooms</h3><span class="price-card__badge">4K 86&quot;</span></div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>350 ₽</strong></li>
+                <li><span>Ночь (23:00–08:00)</span><strong>1000 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="PS5 Rooms">Забронировать</a>
+            </div>
+            <div class="price-card glass-card reveal is-visible">
+              <div class="price-card__head"><h3>Кинотеатр Dolby Atmos</h3><span class="price-card__badge">Кинозал</span></div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>1500 ₽</strong></li>
+                <li><span>Ночь (23:00–08:00)</span><strong>5000 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Кинотеатр Dolby Atmos">Забронировать</a>
+            </div>
+  `;
+
+  const stanislavskogoPackagesHTML = `
+            <div class="price-card glass-card">
+              <div class="price-card__head"><h3>Standart Premium</h3><span class="price-card__badge">Пакеты</span></div>
+              <ul class="price-list">
+                <li><span>4 часа</span><strong>500 ₽</strong></li>
+                <li><span>6 часов</span><strong>700 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Standart Premium">Забронировать</a>
+            </div>
+            <div class="price-card glass-card">
+              <div class="price-card__head"><h3>Olymp Dead</h3><span class="price-card__badge">Пакеты</span></div>
+              <ul class="price-list">
+                <li><span>4 часа</span><strong>700 ₽</strong></li>
+                <li><span>6 часов</span><strong>900 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Olymp Dead">Забронировать</a>
+            </div>
+            <div class="price-card glass-card">
+              <div class="price-card__head"><h3>Squad Zone</h3><span class="price-card__badge">Пакеты</span></div>
+              <ul class="price-list">
+                <li><span>4 часа</span><strong>900 ₽</strong></li>
+                <li><span>6 часов</span><strong>1100 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Squad Zone">Забронировать</a>
+            </div>
+            <div class="price-card glass-card">
+              <div class="price-card__head"><h3>PS5 Rooms</h3><span class="price-card__badge">Пакеты</span></div>
+              <ul class="price-list">
+                <li><span>4 часа</span><strong>1000 ₽</strong></li>
+                <li><span>6 часов</span><strong>1500 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="PS5 Rooms">Забронировать</a>
+            </div>
+  `;
+
+  const BRANCHES = {
+    voroshilovsky: {
+      heroBadge: "Ростов-на-Дону • Ворошиловский, 80",
+      zonesEyebrow: "Hardware | Ворошиловский, 80",
+      address: "Ростов-на-Дону, Ворошиловский, 80",
+      phoneDisplay: "+7 (933) 666-66-87",
+      phoneHref: "tel:+79336666687",
+      vkText: "vk.ru/runarostov1",
+      footerVkText: "VK: runarostov1",
+      vkHref: "https://vk.ru/runarostov1",
+      mapTitle: "RUNA на Яндекс.Картах — Ворошиловский, 80",
+      mapSrc: "https://yandex.ru/map-widget/v1/?from=mapframe&ll=39.713988%2C47.234616&mode=search&oid=127196584099&ol=biz&z=17",
+      zonesHTML: defaultZonesHTML,
+      hourlyHTML: defaultHourlyHTML,
+      packagesHTML: defaultPackagesHTML,
+    },
+    stanislavskogo: {
+      heroBadge: "Ростов-на-Дону • Станиславского, 132",
+      zonesEyebrow: "Hardware | Станиславского, 132",
+      address: "Ростов-на-Дону, ул. Станиславского, 132",
+      phoneDisplay: "+7 (908) 187-61-61",
+      phoneHref: "tel:+79081876161",
+      vkText: "vk.ru/runarostov",
+      footerVkText: "VK: runarostov",
+      vkHref: "https://vk.ru/runarostov",
+      mapTitle: "RUNA на Яндекс.Картах — Станиславского, 132",
+      mapSrc: "https://yandex.ru/map-widget/v1/?display-text=Runa&from=mapframe&ll=39.721283%2C47.219324&mode=search&oid=197073601719&ol=biz&sll=39.661213%2C47.254527&sspn=0.380616%2C0.202128&text=chain_id%3A%28109248409451%29&z=17.05",
+      zonesHTML: stanislavskogoZonesHTML,
+      hourlyHTML: stanislavskogoHourlyHTML,
+      packagesHTML: stanislavskogoPackagesHTML,
+    },
+  };
+
+  const applyBranch = (branchKey) => {
+    const data = BRANCHES[branchKey] || BRANCHES.voroshilovsky;
+	
+    document.querySelectorAll(".branch-switcher__btn").forEach((btn) => {
+      const active = btn.dataset.branch === branchKey;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-selected", String(active));
+	  const targetAlbum = branchKey === "stanislavskogo" ? "stanislavsky" : "voroshilovsky";
+	const galleryTab = document.querySelector(`.runa-tab[data-album="${targetAlbum}"]`);
+	if (galleryTab && !galleryTab.classList.contains("is-active")) {
+	galleryTab.click();
+	}
+    });
+
+    const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
+    const setLink = (id, href, text, aria) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute("href", href);
+      if (text !== null) el.textContent = text;
+      if (aria) el.setAttribute("aria-label", aria);
+    };
+
+    setText("heroBadgeText", data.heroBadge);
+    setText("zonesEyebrow", data.zonesEyebrow);
+    setText("contactAddress", data.address);
+    setLink("headerPhone", data.phoneHref, data.phoneDisplay);
+    setLink("headerCallBtn", data.phoneHref, null, "Позвонить в клуб RUNA по телефону " + data.phoneDisplay);
+    setLink("contactPhone", data.phoneHref, data.phoneDisplay);
+    setLink("footerPhone", data.phoneHref, data.phoneDisplay);
+    setLink("contactVk", data.vkHref, data.vkText);
+    setLink("footerVk", data.vkHref, data.footerVkText);
+
+    const mapIframe = document.getElementById("contactsMapIframe");
+    if (mapIframe && mapIframe.getAttribute("src") !== data.mapSrc) {
+      mapIframe.setAttribute("title", data.mapTitle);
+      mapIframe.setAttribute("src", data.mapSrc);
+    }
+
+    if (zonesGrid) {
+      zonesGrid.innerHTML = data.zonesHTML;
+      zonesGrid.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    }
+    if (hourlyGrid) {
+      hourlyGrid.innerHTML = data.hourlyHTML;
+      hourlyGrid.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    }
+    if (packagesGrid) {
+      packagesGrid.innerHTML = data.packagesHTML;
+      packagesGrid.querySelectorAll(".reveal").forEach((el) => el.classList.add("is-visible"));
+    }
+
+    try { localStorage.setItem("runa_branch", branchKey); } catch (_) {}
+  };
+
+  document.querySelectorAll(".branch-switcher__btn").forEach((btn) => {
+    btn.addEventListener("click", () => applyBranch(btn.dataset.branch));
+  });
+
+  try {
+    const savedBranch = localStorage.getItem("runa_branch");
+    if (savedBranch && BRANCHES[savedBranch]) {
+      applyBranch(savedBranch);
+    }
+  } catch (_) {}
+
 });
+
+/* === RUNA Gallery (v7) === */
+(() => {
+  const BASE_PATH = "assets/images";
+
+  const ALBUMS = {
+    voroshilovsky: {
+      title: "Клуб на Ворошиловском",
+      prefix: "v",
+      count: 10,
+    },
+    stanislavsky: {
+      title: "Клуб на Станиславского",
+      prefix: "s",
+      count: 10,
+    },
+  };
+
+  const grid = document.getElementById("runaGalleryGrid");
+  const tabs = [...document.querySelectorAll(".runa-tab")];
+  const lightbox = document.getElementById("runaLightbox");
+  const lightboxImg = document.getElementById("runaLightboxImg");
+  const lightboxAlbum = document.getElementById("runaLightboxAlbum");
+  const lightboxCounter = document.getElementById("runaLightboxCounter");
+
+  if (!grid || !lightbox) return;
+
+  let currentAlbumKey = "voroshilovsky";
+  let currentIndex = 0;
+
+  const getItems = (key) => {
+    const cfg = ALBUMS[key];
+    return Array.from({ length: cfg.count }, (_, i) => {
+      const n = i + 1;
+      const file = `${cfg.prefix}_${n}.jpeg`;
+      return {
+        src: `${BASE_PATH}/${file}`,
+        file,
+        alt: `${cfg.title} — фото ${n}`,
+        albumTitle: cfg.title,
+      };
+    });
+  };
+
+  const renderAlbum = (key) => {
+    currentAlbumKey = key;
+    const items = getItems(key);
+    grid.dataset.activeAlbum = key;
+    grid.innerHTML = "";
+
+    items.forEach((item, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "runa-card";
+      card.style.setProperty("--stagger", `${idx * 45}ms`);
+      card.setAttribute("aria-label", `Открыть ${item.alt}`);
+
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.alt;
+      img.loading = "lazy";
+      img.decoding = "async";
+      img.addEventListener("error", () => card.classList.add("runa-card--missing"), { once: true });
+
+      const meta = document.createElement("span");
+      meta.className = "runa-card__meta";
+      meta.innerHTML = `<span>${item.file}</span><span>#${String(idx + 1).padStart(2, "0")}</span>`;
+
+      card.append(img, meta);
+      card.addEventListener("click", () => openLightbox(idx, card));
+      grid.appendChild(card);
+
+      requestAnimationFrame(() => card.classList.add("is-visible"));
+    });
+  };
+
+  const preloadNeighbor = (index) => {
+    const items = getItems(currentAlbumKey);
+    [index - 1, index + 1].forEach((i) => {
+      if (items[i]) {
+        const pre = new Image();
+        pre.src = items[i].src;
+      }
+    });
+  };
+
+  const updateLightbox = (index, originCard = null) => {
+    const items = getItems(currentAlbumKey);
+    currentIndex = (index + items.length) % items.length;
+    const item = items[currentIndex];
+
+    if (originCard) {
+      const rect = originCard.getBoundingClientRect();
+      const ox = ((rect.left + rect.width / 2) / window.innerWidth) * 100;
+      const oy = ((rect.top + rect.height / 2) / window.innerHeight) * 100;
+      lightboxImg.style.setProperty("--origin-x", `${ox.toFixed(1)}%`);
+      lightboxImg.style.setProperty("--origin-y", `${oy.toFixed(1)}%`);
+    }
+
+    lightboxImg.style.opacity = "0";
+    lightboxImg.style.transform = "scale(0.94)";
+    lightboxImg.src = item.src;
+    lightboxImg.alt = item.alt;
+    lightboxAlbum.textContent = item.albumTitle;
+    lightboxCounter.textContent = `${item.file} · ${currentIndex + 1} / ${items.length}`;
+
+    lightboxImg.onload = () => {
+      requestAnimationFrame(() => {
+        lightboxImg.style.opacity = "1";
+        lightboxImg.style.transform = "scale(1)";
+      });
+    };
+
+    preloadNeighbor(currentIndex);
+  };
+
+  const openLightbox = (index, originCard) => {
+    updateLightbox(index, originCard);
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  };
+
+  const closeLightbox = () => {
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  };
+
+	tabs.forEach((tab) => {
+		tab.addEventListener("click", () => {
+      const albumKey = tab.dataset.album;
+      // Сопоставляем ключ альбома с ключом филиала в шапке
+      const branchKey = albumKey === "stanislavsky" ? "stanislavskogo" : "voroshilovsky";
+
+      tabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("is-active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      renderAlbum(albumKey);
+
+      // Переключаем филиал в верхней панели (обновит и контакты, и карту, и цены)
+      const headerBtn = document.querySelector(`.branch-switcher__btn[data-branch="${branchKey}"]`);
+      if (headerBtn && !headerBtn.classList.contains("is-active")) {
+        headerBtn.click();
+      }
+    });
+  });
+
+  lightbox.querySelector("[data-close]")?.addEventListener("click", closeLightbox);
+  lightbox.querySelector(".runa-lightbox__backdrop")?.addEventListener("click", closeLightbox);
+  lightbox.querySelector(".runa-lightbox__nav--prev")?.addEventListener("click", () => updateLightbox(currentIndex - 1));
+  lightbox.querySelector(".runa-lightbox__nav--next")?.addEventListener("click", () => updateLightbox(currentIndex + 1));
+
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.classList.contains("is-open")) return;
+    if (e.key === "Escape") closeLightbox();
+    if (e.key === "ArrowLeft") updateLightbox(currentIndex - 1);
+    if (e.key === "ArrowRight") updateLightbox(currentIndex + 1);
+  });
+
+  renderAlbum(currentAlbumKey);
+})();
