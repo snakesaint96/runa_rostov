@@ -841,7 +841,9 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  lightbox.querySelector("[data-close]")?.addEventListener("click", closeLightbox);
+  lightbox.querySelectorAll("[data-close]").forEach((el) => {
+    el.addEventListener("click", closeLightbox);
+  });
   lightbox.querySelector(".runa-lightbox__backdrop")?.addEventListener("click", closeLightbox);
   lightbox.querySelector(".runa-lightbox__nav--prev")?.addEventListener("click", () => updateLightbox(currentIndex - 1));
   lightbox.querySelector(".runa-lightbox__nav--next")?.addEventListener("click", () => updateLightbox(currentIndex + 1));
