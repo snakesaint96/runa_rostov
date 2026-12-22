@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RUNA — Компьютерный клуб в Ростове-на-Дону</title>
+  <meta name="description" content="RUNA — киберспортивный клуб в центре Ростова-на-Дону. Ворошиловский, 80. RTX 5070 / RTX 5060 Ti, Ryzen 7 9800X3D, 540Hz, PS5 OLED 4K 144Hz." />
+  <link rel="icon" type="image/png" href="assets/images/runa-emblem.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=7.8" />
+  <style id="mobile-header-critical">
+    @media (max-width: 980px) {
+      .header__inner > .branch-switcher { display: none !important; }
+      .header__phone { display: none !important; }
+      .burger { display: flex !important; flex-shrink: 0 !important; }
+      .mobile-branch-wrap { display: block !important; }
+    }
+    @media (min-width: 981px) {
+      .mobile-branch-wrap { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Global Ambient Cursor Glow & Geometric Triangle Shards Backdrop -->
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <canvas class="bg-geo" id="bgGeo" aria-hidden="true"></canvas>
+  <!-- Sticky Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo" aria-label="RUNA — на главную">
+        <img src="assets/images/runa-emblem.png" alt="RUNA Cyber Club" class="logo__img" />
+        <div class="logo__wordmark">
+          <span class="logo__text">RUNA</span>
+          <span class="logo__sub">CYBER CLUB</span>
+        </div>
+      </a>
+
+      <div class="branch-switcher glass-pill" role="tablist" aria-label="Выбор филиала">
+        <button type="button" class="branch-switcher__btn is-active" role="tab" aria-selected="true" data-branch="voroshilovsky">Ворошиловский, 80</button>
+        <button type="button" class="branch-switcher__btn" role="tab" aria-selected="false" data-branch="stanislavskogo">Станиславского, 132</button>
+      </div>
+
+      <nav class="nav" id="nav" aria-label="Основная навигация">
+        <div class="mobile-branch-wrap" role="group" aria-label="Выбор филиала">
+          <span class="mobile-branch-label">Филиал</span>
+          <div class="mobile-branch-list">
+            <button type="button" class="mobile-branch-btn is-active" data-branch="voroshilovsky">Ворошиловский, 80</button>
+            <button type="button" class="mobile-branch-btn" data-branch="stanislavskogo">Станиславского, 132</button>
+          </div>
+        </div>
+        <a href="#zones" class="nav__link">Зоны</a>
+        <a href="#prices" class="nav__link">Цены</a>
+        <a href="#promos" class="nav__link">Акции</a>
+        <a href="#booking" class="nav__link">Бронь</a>
+        <a href="#gallery" class="nav__link">Фото</a>
+        <a href="#contacts" class="nav__link">Контакты</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="tel:+79336666687" class="header__phone" id="headerPhone">+7 (933) 666-66-87</a>
+        <a href="tel:+79336666687" class="btn btn--glass btn--sm" id="headerCallBtn" aria-label="Позвонить в клуб RUNA по телефону +7 (933) 666-66-87">Позвонить</a>
+        <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="hero__media" aria-hidden="true">
+        <div class="hero__grid"></div>
+      </div>
+
+      <div class="container hero__layout">
+        <div class="hero__content">
+          <div class="hero__badge glass-pill reveal">
+            <img src="assets/images/runa-emblem.png" alt="" class="hero__badge-logo" />
+            <span id="heroBadgeText">Ростов-на-Дону • Ворошиловский, 80</span>
+          </div>
+          <h1 class="hero__title reveal">
+            Киберпространство<br />
+            <span class="bronze-text">нового уровня</span>
+          </h1>
+          <p class="hero__subtitle reveal">
+            Компьютерный клуб RUNA. Мониторы RUNA TECH 27&apos; 540Hz, RTX 5070 / 5060 Ti, Ryzen 9000 и лаунж с PS5.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#booking" class="btn btn--primary">Забронировать место</a>
+            <a href="#prices" class="btn btn--glass">Смотреть тарифы</a>
+          </div>
+        </div>
+
+        <div class="hero__emblem-wrap reveal" aria-hidden="true">
+          <div class="hero__emblem-glass glass-card">
+            <img src="assets/images/runa-logo-transparent.png" alt="" class="hero__emblem-img" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zones Section -->
+    <section class="section" id="zones">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow" id="zonesEyebrow">Hardware | Ворошиловский, 80</span>
+          <h2 class="section__title">Игровые зоны и железо</h2>
+          <p class="section__desc">Актуальные конфигурации каждого пространства — от командного Bootcamp и Duo/Trio до Solo и PS5.</p>
+        </div>
+
+        <div class="zones-grid" id="zonesGrid">
+          <!-- SOLO -->
+          <article class="zone-card glass-card reveal">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">Solo</span>
+                <h3 class="zone-card__title">SOLO</h3>
+              </div>
+              <span class="zone-card__price">420 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Приватная комната для одного игрока — максимум тишины, топовый Ryzen 7 9800X3D и 540Hz.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>RTX 5070</strong></li>
+              <li><span>Процессор</span><strong>RYZEN 7 9800X3D</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>540HZ RUNA TECH 27&apos;</strong></li>
+              <li><span>Кресло</span><strong>DXRACER IMASTER XL</strong></li>
+              <li><span>Клавиатура</span><strong>GRAVASTAR MERCURY K1 LITE</strong></li>
+              <li><span>Мышь</span><strong>LOGITECH SUPERLIGHT 2 SE</strong></li>
+              <li><span>Наушники</span><strong>LOGITECH G PRO X 2</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Solo Room">Забронировать SOLO</a>
+          </article>
+
+          <!-- HYPE -->
+          <article class="zone-card glass-card reveal">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">VIP</span>
+                <h3 class="zone-card__title">HYPE</h3>
+              </div>
+              <span class="zone-card__price">370 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Повышенный комфорт и флагманское железо для долгих игровых сессий и суточных марафонов.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>GEFORCE RTX 5070</strong></li>
+              <li><span>Процессор</span><strong>RYZEN 7 7800X3D</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>RUNA TECH 27&apos; 540HZ</strong></li>
+              <li><span>Кресло</span><strong>DXRACER IMASTER XL</strong></li>
+              <li><span>Клавиатура</span><strong>GRAVASTAR MERCURY K1 LITE</strong></li>
+              <li><span>Мышь</span><strong>LOGITECH SUPERLIGHT 2 SE</strong></li>
+              <li><span>Наушники</span><strong>LOGITECH G PRO X 2</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Hype">Забронировать HYPE</a>
+          </article>
+
+          <!-- SQUAD -->
+          <article class="zone-card glass-card reveal">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">Компания</span>
+                <h3 class="zone-card__title">SQUAD</h3>
+              </div>
+              <span class="zone-card__price">Пакеты от 850 ₽</span>
+            </div>
+            <p class="zone-card__summary">Просторная зона для игры с друзьями на RTX 5070 и 540Hz с выгодными пакетами на 4 и 6 часов.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>GEFORCE RTX 5070</strong></li>
+              <li><span>Процессор</span><strong>RYZEN 7 7800X3D</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>RUNA TECH 27&apos; 540HZ</strong></li>
+              <li><span>Кресло</span><strong>DXRACER IMASTER XL</strong></li>
+              <li><span>Клавиатура</span><strong>GRAVASTAR MERCURY K1 LITE</strong></li>
+              <li><span>Мышь</span><strong>LOGITECH SUPERLIGHT 2 SE</strong></li>
+              <li><span>Наушники</span><strong>LOGITECH G PRO X 2</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Squad Zone">Забронировать SQUAD</a>
+          </article>
+
+          <!-- DUO -->
+          <article class="zone-card glass-card reveal">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">На двоих</span>
+                <h3 class="zone-card__title">DUO</h3>
+              </div>
+              <span class="zone-card__price">320 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Отдельная комната на двоих с шумоизоляцией — удобно для дуо-ранкеда и совместных каток.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>GEFORCE RTX 5060TI</strong></li>
+              <li><span>Процессор</span><strong>RYZEN 5 9700X</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>RUNA TECH 27&apos; 540HZ</strong></li>
+              <li><span>Кресло</span><strong>DXRACER IMASTER XL</strong></li>
+              <li><span>Клавиатура</span><strong>GRAVASTAR MERCURY K1 LITE</strong></li>
+              <li><span>Мышь</span><strong>LOGITECH SUPERLIGHT 2 SE</strong></li>
+              <li><span>Наушники</span><strong>LOGITECH G PRO X</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Duo/Trio">Забронировать DUO</a>
+          </article>
+
+          <!-- TRIO -->
+          <article class="zone-card glass-card reveal">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">На троих</span>
+                <h3 class="zone-card__title">TRIO</h3>
+              </div>
+              <span class="zone-card__price">320 ₽/час</span>
+            </div>
+            <p class="zone-card__summary">Приватная комната для компании из трёх игроков с одинаковыми киберспортивными конфигурациями.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>GEFORCE RTX 5060TI</strong></li>
+              <li><span>Процессор</span><strong>RYZEN 5 9700X</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>RUNA TECH 27&apos; 540HZ</strong></li>
+              <li><span>Кресло</span><strong>DXRACER IMASTER XL</strong></li>
+              <li><span>Клавиатура</span><strong>GRAVASTAR MERCURY K1 LITE</strong></li>
+              <li><span>Мышь</span><strong>LOGITECH SUPERLIGHT 2 SE</strong></li>
+              <li><span>Наушники</span><strong>LOGITECH G PRO X</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Duo/Trio">Забронировать TRIO</a>
+          </article>
+
+          <!-- BOOTCAMP -->
+          <article class="zone-card glass-card reveal">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">Команда</span>
+                <h3 class="zone-card__title">BOOTCAMP</h3>
+              </div>
+              <span class="zone-card__price">Пакеты от 700 ₽</span>
+            </div>
+            <p class="zone-card__summary">Командное пространство для пракков и турниров. Единый сетап и выгодные пакеты 4 / 6 часов.</p>
+            <ul class="specs-list">
+              <li><span>Видеокарта</span><strong>GEFORCE RTX 5060TI</strong></li>
+              <li><span>Процессор</span><strong>RYZEN 5 9700X</strong></li>
+              <li><span>Оперативная память</span><strong>DDR5 32GB</strong></li>
+              <li><span>Мониторы</span><strong>RUNA TECH 27&apos; 540HZ</strong></li>
+              <li><span>Кресло</span><strong>DXRACER IMASTER XL</strong></li>
+              <li><span>Клавиатура</span><strong>GRAVASTAR MERCURY K1 LITE</strong></li>
+              <li><span>Мышь</span><strong>LOGITECH SUPERLIGHT 2 SE</strong></li>
+              <li><span>Наушники</span><strong>LOGITECH G PRO X</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Bootcamp">Забронировать BOOTCAMP</a>
+          </article>
+
+          <!-- PS5 -->
+          <article class="zone-card glass-card reveal">
+            <div class="zone-card__head">
+              <div>
+                <span class="zone-card__badge">Console Lounge</span>
+                <h3 class="zone-card__title">PS5</h3>
+              </div>
+              <span class="zone-card__price">Smoke &amp; Play</span>
+            </div>
+            <p class="zone-card__summary">Уютная лаунж-зона с большим экраном OLED 4K 144Hz и паровыми коктейлями для отдыха с друзьями.</p>
+            <ul class="specs-list">
+              <li><span>Фирма</span><strong>XIAOMI</strong></li>
+              <li><span>Дисплей</span><strong>OLED</strong></li>
+              <li><span>Разрешение</span><strong>4K</strong></li>
+              <li><span>Экран</span><strong>144HZ</strong></li>
+              <li><span>Геймпад</span><strong>DUALSENSE</strong></li>
+            </ul>
+            <a href="#booking" class="btn btn--glass btn--full" data-select-zone="PS5">Забронировать PS5</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prices Section -->
+    <section class="section" id="prices">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Прайс-лист</span>
+          <h2 class="section__title">Тарифы и пакеты</h2>
+          <p class="section__desc">Прозрачная стоимость без скрытых доплат. Выберите удобный формат оплаты.</p>
+        </div>
+
+        <div class="tabs-wrap reveal">
+          <div class="tabs glass-pill" role="tablist" aria-label="Категория тарифов">
+            <div class="tabs__indicator" id="tabsIndicator" aria-hidden="true"></div>
+            <button class="tabs__btn is-active" role="tab" aria-selected="true" data-tab="hourly">Почасовой и ночь</button>
+            <button class="tabs__btn" role="tab" aria-selected="false" data-tab="packages">Пакеты</button>
+          </div>
+        </div>
+
+        <!-- Hourly & Night -->
+        <div class="price-panel is-active" id="panel-hourly" role="tabpanel">
+          <div class="price-grid" id="hourlyGrid">
+            <div class="price-card glass-card reveal">
+              <div class="price-card__head">
+                <h3>Bootcamp</h3>
+                <span class="price-card__badge">Команда</span>
+              </div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>уточняйте у админа</strong></li>
+                <li><span>Ночь</span><strong>уточняйте у админа</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Bootcamp">Забронировать</a>
+            </div>
+
+            <div class="price-card glass-card reveal">
+              <div class="price-card__head">
+                <h3>Squad Zone</h3>
+                <span class="price-card__badge">Компания</span>
+              </div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>уточняйте у админа</strong></li>
+                <li><span>Ночь</span><strong>уточняйте у админа</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Squad Zone">Забронировать</a>
+            </div>
+
+            <div class="price-card glass-card reveal">
+              <div class="price-card__head">
+                <h3>Duo/Trio Room</h3>
+                <span class="price-card__badge">Приват</span>
+              </div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>320 ₽</strong></li>
+                <li><span>Ночь</span><strong>1300 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Duo/Trio">Забронировать</a>
+            </div>
+
+            <div class="price-card glass-card reveal">
+              <div class="price-card__head">
+                <h3>Hype</h3>
+                <span class="price-card__badge">VIP</span>
+              </div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>370 ₽</strong></li>
+                <li><span>Ночь</span><strong>1500 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Hype">Забронировать</a>
+            </div>
+
+            <div class="price-card glass-card reveal">
+              <div class="price-card__head">
+                <h3>Solo Room</h3>
+                <span class="price-card__badge">Solo</span>
+              </div>
+              <ul class="price-list">
+                <li><span>1 час</span><strong>420 ₽</strong></li>
+                <li><span>Ночь</span><strong>1700 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Solo Room">Забронировать</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Packages -->
+        <div class="price-panel" id="panel-packages" role="tabpanel" hidden>
+          <div class="price-grid" id="packagesGrid">
+            <div class="price-card glass-card">
+              <div class="price-card__head">
+                <h3>Bootcamp</h3>
+                <span class="price-card__badge">Пакеты</span>
+              </div>
+              <ul class="price-list">
+                <li><span>4 часа</span><strong>700 ₽</strong></li>
+                <li><span>6 часов</span><strong>950 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Bootcamp">Забронировать</a>
+            </div>
+
+            <div class="price-card glass-card">
+              <div class="price-card__head">
+                <h3>Squad Zone</h3>
+                <span class="price-card__badge">Пакеты</span>
+              </div>
+              <ul class="price-list">
+                <li><span>4 часа</span><strong>850 ₽</strong></li>
+                <li><span>6 часов</span><strong>1150 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Squad Zone">Забронировать</a>
+            </div>
+
+            <div class="price-card glass-card">
+              <div class="price-card__head">
+                <h3>Duo/Trio Room</h3>
+                <span class="price-card__badge">Пакеты</span>
+              </div>
+              <ul class="price-list">
+                <li><span>4 часа</span><strong>1150 ₽</strong></li>
+                <li><span>6 часов</span><strong>1400 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Duo/Trio">Забронировать</a>
+            </div>
+
+            <div class="price-card glass-card">
+              <div class="price-card__head">
+                <h3>Hype</h3>
+                <span class="price-card__badge">Марафон</span>
+              </div>
+              <ul class="price-list">
+                <li><span>24 часа</span><strong>3250 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Hype">Забронировать</a>
+            </div>
+
+            <div class="price-card glass-card">
+              <div class="price-card__head">
+                <h3>Solo Room</h3>
+                <span class="price-card__badge">Марафон</span>
+              </div>
+              <ul class="price-list">
+                <li><span>24 часа</span><strong>3700 ₽</strong></li>
+              </ul>
+              <a href="#booking" class="btn btn--glass btn--full" data-select-zone="Solo Room">Забронировать</a>
+            </div>
+          </div>
+        </div>
+
+        <p class="price-note reveal">
+          * Ночной тариф и пакеты уточняйте у администратора / при бронировании.
+        </p>
+      </div>
+    </section>
+
+    <!-- Promos Section -->
+    <section class="section" id="promos">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Спецпредложения</span>
+          <h2 class="section__title">Акции RUNA</h2>
+          <p class="section__desc">Больше игры, выгоднее пополнение и приятные бонусы для новых и постоянных гостей.</p>
+        </div>
+
+        <div class="promos-grid">
+          <article class="promo-card glass-card reveal">
+            <span class="promo-card__num">01</span>
+            <h3 class="promo-card__title">Summer Time</h3>
+            <p class="promo-card__text">С 7:00 до 13:00 по будням: 1 час — <strong>150 ₽</strong> в Bootcamp / Squad Zone.</p>
+          </article>
+
+          <article class="promo-card glass-card reveal">
+            <span class="promo-card__num">02</span>
+            <h3 class="promo-card__title">New User</h3>
+            <p class="promo-card__text">Для новых пользователей: <strong>×2 к пополнению</strong> от 1000 ₽.</p>
+          </article>
+
+          <article class="promo-card glass-card reveal">
+            <span class="promo-card__num">03</span>
+            <h3 class="promo-card__title">Play Girl</h3>
+            <p class="promo-card__text">Скидка <strong>20% девушкам</strong> на почасовую оплату.</p>
+          </article>
+
+          <article class="promo-card glass-card reveal">
+            <span class="promo-card__num">04</span>
+            <h3 class="promo-card__title">Smoke &amp; Play</h3>
+            <p class="promo-card__text">Паровой коктейль + 1 час PS5 — второй час в подарок <em>(уточняйте формулировку и условия у администратора)</em>.</p>
+          </article>
+
+          <article class="promo-card glass-card reveal">
+            <span class="promo-card__num">05</span>
+            <h3 class="promo-card__title">Happy Day</h3>
+            <p class="promo-card__text">В день рождения: <strong>×2 к пополнению</strong> от любой суммы или скидка <strong>20% на всю компанию</strong>.</p>
+          </article>
+
+          <article class="promo-card glass-card reveal">
+            <span class="promo-card__num">06</span>
+            <h3 class="promo-card__title">Top-Up</h3>
+            <p class="promo-card__text">Выгодные бонусы при пополнении: <strong>1000+200</strong> / <strong>3000+1000</strong> / <strong>5000+2000</strong> / <strong>10000+×2</strong>.</p>
+          </article>
+
+          <article class="promo-card glass-card reveal">
+            <span class="promo-card__num">07</span>
+            <h3 class="promo-card__title">Military Time</h3>
+            <p class="promo-card__text">Военным и курсантам скидка <strong>50% к пополнению</strong> от 1000 ₽.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Booking & SmartGamer Section -->
+    <section class="section" id="booking">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Платформа SmartGamer</span>
+          <h2 class="section__title">Регистрация и приложение</h2>
+          <p class="section__desc">Онлайн-регистрация в клубе RUNA и управление игровым аккаунтом проходят через платформу SmartGamer.</p>
+        </div>
+
+        <div class="smartgamer-box glass-card reveal">
+          <div class="smartgamer-box__qr-col">
+            <div class="qr-template" aria-label="Шаблон QR-кода для регистрации на платформе SmartGamer">
+              <!-- PLACEHOLDER: замените SVG-шаблон QR-кода на актуальный QR-код регистрации SmartGamer -->
+              <svg class="qr-template__svg" viewBox="0 0 180 180" role="img" aria-label="QR-код SmartGamer">
+                <rect x="6" y="6" width="168" height="168" rx="14" fill="rgba(12, 11, 12, 0.85)" stroke="rgba(224, 195, 188, 0.35)" stroke-width="2" />
+                <!-- Top-left finder -->
+                <rect x="20" y="20" width="42" height="42" rx="6" fill="none" stroke="#e0c3bc" stroke-width="5" />
+                <rect x="31" y="31" width="20" height="20" rx="3" fill="#e0c3bc" />
+                <!-- Top-right finder -->
+                <rect x="118" y="20" width="42" height="42" rx="6" fill="none" stroke="#e0c3bc" stroke-width="5" />
+                <rect x="129" y="31" width="20" height="20" rx="3" fill="#e0c3bc" />
+                <!-- Bottom-left finder -->
+                <rect x="20" y="118" width="42" height="42" rx="6" fill="none" stroke="#e0c3bc" stroke-width="5" />
+                <rect x="31" y="129" width="20" height="20" rx="3" fill="#e0c3bc" />
+                <!-- Geometric data modules -->
+                <rect x="74" y="22" width="10" height="10" rx="2" fill="#c9a8a1" />
+                <rect x="92" y="22" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="74" y="40" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="22" y="74" width="10" height="10" rx="2" fill="#c9a8a1" />
+                <rect x="40" y="74" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="58" y="84" width="10" height="10" rx="2" fill="#b38e87" />
+                <rect x="76" y="76" width="28" height="28" rx="6" fill="rgba(201, 168, 161, 0.14)" stroke="#e0c3bc" stroke-width="2" />
+                <polygon points="90,82 97,94 83,94" fill="#e0c3bc" />
+                <rect x="118" y="76" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="136" y="76" width="10" height="10" rx="2" fill="#c9a8a1" />
+                <rect x="148" y="92" width="12" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="74" y="118" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="92" y="128" width="12" height="12" rx="2" fill="#c9a8a1" />
+                <rect x="118" y="118" width="10" height="10" rx="2" fill="#b38e87" />
+                <rect x="136" y="128" width="10" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="118" y="146" width="14" height="10" rx="2" fill="#e0c3bc" />
+                <rect x="142" y="146" width="16" height="10" rx="2" fill="#c9a8a1" />
+              </svg>
+              <span class="qr-template__caption">QR-шаблон • SmartGamer RUNA</span>
+            </div>
+          </div>
+
+          <div class="smartgamer-box__info-col">
+            <div class="smartgamer-brand">
+              <img src="assets/images/smartgamer-logo-runa.png" alt="Логотип SmartGamer в стиле RUNA" class="smartgamer-brand__logo" />
+              <div>
+                <span class="smartgamer-brand__eyebrow">Официальная платформа клуба</span>
+                <h3 class="smartgamer-brand__title">SmartGamer × RUNA</h3>
+              </div>
+            </div>
+
+            <p class="smartgamer-box__desc">
+              Сканируйте QR-код или перейдите по ссылке для регистрации аккаунта в клубе RUNA на платформе SmartGamer.
+            </p>
+
+            <ul class="smartgamer-features">
+              <li>
+                <span class="smartgamer-features__dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Бронь</strong>
+                  <p>Выбор свободных ПК и комнат (Solo, Hype, Squad, Duo/Trio, Bootcamp, PS5) на нужное время.</p>
+                </div>
+              </li>
+              <li>
+                <span class="smartgamer-features__dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Пополнение баланса</strong>
+                  <p>Быстрое пополнение счёта и контроль бонусных начислений перед сессией или в клубе.</p>
+                </div>
+              </li>
+              <li>
+                <span class="smartgamer-features__dot" aria-hidden="true"></span>
+                <div>
+                  <strong>Акции</strong>
+                  <p>Доступ к действующим спецпредложениям, бонусам на пополнение и клубным акциям.</p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="smartgamer-actions">
+              <!-- PLACEHOLDER: замените href="#" на актуальную ссылку регистрации RUNA на платформе SmartGamer -->
+              <a href="#" class="btn btn--primary btn--lg" data-smartgamer-link="registration">Ссылка на эту страницу</a>
+            </div>
+
+            <div class="store-badges" aria-label="Скачать приложение SmartGamer">
+              <!-- PLACEHOLDER: замените href="#" на актуальную ссылку на приложение SmartGamer в Google Play -->
+              <a href="#" class="store-badge" data-smartgamer-link="google-play" aria-label="Скачать SmartGamer в Google Play">
+                <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.2l-.1.1zm11.8 11.8-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2l-3.5 1.9-.1 0zm.1-.1L4.6 21.8c.4.4 1.1.5 1.9 0l9-5.1-3.1-3.1zm0-4.2 3.1-3.1-9-5.1c-.8-.5-1.5-.4-1.9 0l10.9 8.2z" />
+                </svg>
+                <span class="store-badge__text">
+                  <small>Доступно в</small>
+                  <strong>Google Play</strong>
+                </span>
+              </a>
+
+              <!-- PLACEHOLDER: замените href="#" на актуальную ссылку на приложение SmartGamer в App Store -->
+              <a href="#" class="store-badge" data-smartgamer-link="app-store" aria-label="Скачать SmartGamer в App Store">
+                <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="currentColor" d="M16.7 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.8-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.3.7 1 1.5 2.1 2.6 2 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.8-2.2-3.4zM14.5 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z" />
+                </svg>
+                <span class="store-badge__text">
+                  <small>Загрузите в</small>
+                  <strong>App Store</strong>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacts Section -->
+        <!-- Gallery -->
+    <section class="section runa-gallery" id="gallery" aria-label="Фотографии клубов">
+      <div class="container">
+        <div class="runa-gallery__header">
+          <div>
+            
+            <h2 class="runa-gallery__title">Фотографии клубов</h2>
+          </div>
+
+          <div class="runa-tabs" role="tablist" aria-label="Выбор клуба">
+            <button class="runa-tab is-active" type="button" role="tab" aria-selected="true" data-album="voroshilovsky">
+              Ворошиловский <span class="runa-tab__count">10</span>
+            </button>
+            <button class="runa-tab" type="button" role="tab" aria-selected="false" data-album="stanislavsky">
+              Станиславский <span class="runa-tab__count">10</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="runa-grid" id="runaGalleryGrid" data-active-album="voroshilovsky"></div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="runa-lightbox" id="runaLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+        <div class="runa-lightbox__backdrop" data-close></div>
+        <figure class="runa-lightbox__stage" id="runaLightboxStage">
+          <button class="runa-lightbox__close" type="button" aria-label="Закрыть" data-close>✕</button>
+          <button class="runa-lightbox__nav runa-lightbox__nav--prev" type="button" aria-label="Предыдущее фото">‹</button>
+          <div class="runa-lightbox__frame">
+            <img id="runaLightboxImg" src="" alt="" />
+          </div>
+          <button class="runa-lightbox__nav runa-lightbox__nav--next" type="button" aria-label="Следующее фото">›</button>
+          <figcaption class="runa-lightbox__caption">
+            <span id="runaLightboxAlbum"></span>
+            <span id="runaLightboxCounter"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="section__eyebrow">Как нас найти</span>
+          <h2 class="section__title">Контакты и карта</h2>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="contacts-info glass-card reveal">
+            <div class="contact-item">
+              <span class="contact-item__label">Адрес</span>
+              <p class="contact-item__value" id="contactAddress">Ростов-на-Дону, Ворошиловский, 80</p>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label">Телефон</span>
+              <a href="tel:+79336666687" class="contact-item__value contact-item__link" id="contactPhone">+7 (933) 666-66-87</a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label">ВКонтакте</span>
+              <a href="https://vk.ru/runarostov1" target="_blank" rel="noopener noreferrer" class="contact-item__value contact-item__link" id="contactVk">vk.ru/runarostov1</a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-item__label">Режим работы</span>
+              <!-- PLACEHOLDER: уточните актуальный график работы клуба и замените текст ниже -->
+              <p class="contact-item__value">Круглосуточно</p>
+            </div>
+
+            <a href="#booking" class="btn btn--glass">Забронировать онлайн</a>
+          </div>
+
+          <div class="contacts-map glass-card reveal">
+            <iframe
+              class="contacts-map__iframe" id="contactsMapIframe"
+              title="RUNA на Яндекс.Картах — Ворошиловский, 80"
+              src="https://yandex.ru/map-widget/v1/?from=mapframe&ll=39.713988%2C47.234616&mode=search&oid=127196584099&ol=biz&z=17"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <a href="#hero" class="logo">
+          <img src="assets/images/runa-emblem.png" alt="RUNA Cyber Club" class="logo__img logo__img--sm" />
+          <div class="logo__wordmark">
+            <span class="logo__text">RUNA</span>
+            <span class="logo__sub">CYBER CLUB</span>
+          </div>
+        </a>
+        <p class="footer__copy">© 2026 RUNA. Все права защищены.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Ссылки в подвале">
+        <a href="#zones">Зоны</a>
+        <a href="#prices">Цены</a>
+        <a href="#promos">Акции</a>
+        <a href="#booking">Бронь</a>
+        <a href="#gallery">Фото</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+
+      <div class="footer__contacts">
+        <a href="tel:+79336666687" id="footerPhone">+7 (933) 666-66-87</a>
+        <a href="https://vk.ru/runarostov1" target="_blank" rel="noopener noreferrer" id="footerVk">VK: runarostov1</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Liquid Glass Toast -->
+  <div class="toast glass-card" id="toast" role="status" aria-live="polite" aria-atomic="true">
+    <div class="toast__icon" aria-hidden="true">✓</div>
+    <div class="toast__content">
+      <strong class="toast__title" id="toastTitle">Заявка сформирована!</strong>
+      <p class="toast__text" id="toastText">Мы свяжемся с вами по телефону +7 (933) 666-66-87</p>
+    </div>
+    <button class="toast__close" id="toastClose" aria-label="Закрыть уведомление">×</button>
+  </div>
+
+  <script src="js/main.js?v=7.8"></script>
+</body>
+</html>
