@@ -26,17 +26,23 @@
         </div>
       </a>
 
+      <div class="branch-switcher glass-pill" role="tablist" aria-label="Выбор филиала">
+        <button type="button" class="branch-switcher__btn is-active" role="tab" aria-selected="true" data-branch="voroshilovsky">Ворошиловский, 80</button>
+        <button type="button" class="branch-switcher__btn" role="tab" aria-selected="false" data-branch="stanislavskogo">Станиславского, 132</button>
+      </div>
+
       <nav class="nav" id="nav" aria-label="Основная навигация">
         <a href="#zones" class="nav__link">Зоны</a>
         <a href="#prices" class="nav__link">Цены</a>
         <a href="#promos" class="nav__link">Акции</a>
         <a href="#booking" class="nav__link">Бронь</a>
+        <a href="#gallery" class="nav__link">Фото</a>
         <a href="#contacts" class="nav__link">Контакты</a>
       </nav>
 
       <div class="header__actions">
-        <a href="tel:+79336666687" class="header__phone">+7 (933) 666-66-87</a>
-        <a href="tel:+79336666687" class="btn btn--glass btn--sm" aria-label="Позвонить в клуб RUNA по телефону +7 (933) 666-66-87">Позвонить</a>
+        <a href="tel:+79336666687" class="header__phone" id="headerPhone">+7 (933) 666-66-87</a>
+        <a href="tel:+79336666687" class="btn btn--glass btn--sm" id="headerCallBtn" aria-label="Позвонить в клуб RUNA по телефону +7 (933) 666-66-87">Позвонить</a>
         <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav">
           <span></span>
           <span></span>
@@ -56,17 +62,14 @@
         <div class="hero__content">
           <div class="hero__badge glass-pill reveal">
             <img src="assets/images/runa-emblem.png" alt="" class="hero__badge-logo" />
-            <span>Ростов-на-Дону • Ворошиловский, 80</span>
+            <span id="heroBadgeText">Ростов-на-Дону • Ворошиловский, 80</span>
           </div>
           <h1 class="hero__title reveal">
             Киберпространство<br />
             <span class="bronze-text">нового уровня</span>
           </h1>
           <p class="hero__subtitle reveal">
-            Компьютерный клуб RUNA.
-          </p>
-          <p class="hero__subtitle reveal">
-            Мониторы RUNA TECH 27&apos; 540Hz, RTX 5070 / 5060 Ti, Ryzen 9000 и лаунж с PS5.
+            Компьютерный клуб RUNA. Мониторы RUNA TECH 27&apos; 540Hz, RTX 5070 / 5060 Ti, Ryzen 9000 и лаунж с PS5.
           </p>
           <div class="hero__cta reveal">
             <a href="#booking" class="btn btn--primary">Забронировать место</a>
@@ -86,12 +89,12 @@
     <section class="section" id="zones">
       <div class="container">
         <div class="section__head reveal">
-          <span class="section__eyebrow">Hardware | Ворошиловский, 80</span>
+          <span class="section__eyebrow" id="zonesEyebrow">Hardware | Ворошиловский, 80</span>
           <h2 class="section__title">Игровые зоны и железо</h2>
           <p class="section__desc">Актуальные конфигурации каждого пространства — от командного Bootcamp и Duo/Trio до Solo и PS5.</p>
         </div>
 
-        <div class="zones-grid">
+        <div class="zones-grid" id="zonesGrid">
           <!-- SOLO -->
           <article class="zone-card glass-card reveal">
             <div class="zone-card__head">
@@ -272,7 +275,7 @@
 
         <!-- Hourly & Night -->
         <div class="price-panel is-active" id="panel-hourly" role="tabpanel">
-          <div class="price-grid">
+          <div class="price-grid" id="hourlyGrid">
             <div class="price-card glass-card reveal">
               <div class="price-card__head">
                 <h3>Bootcamp</h3>
@@ -337,7 +340,7 @@
 
         <!-- Packages -->
         <div class="price-panel" id="panel-packages" role="tabpanel" hidden>
-          <div class="price-grid">
+          <div class="price-grid" id="packagesGrid">
             <div class="price-card glass-card">
               <div class="price-card__head">
                 <h3>Bootcamp</h3>
@@ -550,7 +553,7 @@
 
             <div class="store-badges" aria-label="Скачать приложение SmartGamer">
               <!-- PLACEHOLDER: замените href="#" на актуальную ссылку на приложение SmartGamer в Google Play -->
-              <a href="https://play.google.com/store/apps/details?id=com.smartgamer.app&hl=ru" class="store-badge" data-smartgamer-link="google-play" aria-label="Скачать SmartGamer в Google Play">
+              <a href="#" class="store-badge" data-smartgamer-link="google-play" aria-label="Скачать SmartGamer в Google Play">
                 <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M3.6 2.3c-.4.4-.6 1-.6 1.8v15.8c0 .8.2 1.4.6 1.8l.1.1 8.8-8.8v-.2L3.7 2.2l-.1.1zm11.8 11.8-2.9-2.9v-.2l2.9-2.9.1.1 3.5 2c1 .6 1 1.5 0 2l-3.5 1.9-.1 0zm.1-.1L4.6 21.8c.4.4 1.1.5 1.9 0l9-5.1-3.1-3.1zm0-4.2 3.1-3.1-9-5.1c-.8-.5-1.5-.4-1.9 0l10.9 8.2z" />
                 </svg>
@@ -561,7 +564,7 @@
               </a>
 
               <!-- PLACEHOLDER: замените href="#" на актуальную ссылку на приложение SmartGamer в App Store -->
-              <a href="https://apps.apple.com/ru/app/smartgamer/id6482296507" class="store-badge" data-smartgamer-link="app-store" aria-label="Скачать SmartGamer в App Store">
+              <a href="#" class="store-badge" data-smartgamer-link="app-store" aria-label="Скачать SmartGamer в App Store">
                 <svg class="store-badge__icon" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill="currentColor" d="M16.7 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.8-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.2 1 8.3.7 1 1.5 2.1 2.6 2 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.2 1.1-2.3 1.1-2.4-.1 0-2.2-.8-2.2-3.4zM14.5 6.4c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z" />
                 </svg>
@@ -577,6 +580,46 @@
     </section>
 
     <!-- Contacts Section -->
+        <!-- Gallery -->
+    <section class="section runa-gallery" id="gallery" aria-label="Фотографии клубов">
+      <div class="container">
+        <div class="runa-gallery__header">
+          <div>
+            
+            <h2 class="runa-gallery__title">Фотографии клубов</h2>
+          </div>
+
+          <div class="runa-tabs" role="tablist" aria-label="Выбор клуба">
+            <button class="runa-tab is-active" type="button" role="tab" aria-selected="true" data-album="voroshilovsky">
+              Ворошиловский, 80 <span class="runa-tab__count">10</span>
+            </button>
+            <button class="runa-tab" type="button" role="tab" aria-selected="false" data-album="stanislavsky">
+              Станиславского, 132 <span class="runa-tab__count">10</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="runa-grid" id="runaGalleryGrid" data-active-album="voroshilovsky"></div>
+      </div>
+
+      <!-- Lightbox -->
+      <div class="runa-lightbox" id="runaLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+        <div class="runa-lightbox__backdrop" data-close></div>
+        <figure class="runa-lightbox__stage" id="runaLightboxStage">
+          <button class="runa-lightbox__close" type="button" aria-label="Закрыть" data-close>✕</button>
+          <button class="runa-lightbox__nav runa-lightbox__nav--prev" type="button" aria-label="Предыдущее фото">‹</button>
+          <div class="runa-lightbox__frame">
+            <img id="runaLightboxImg" src="" alt="" />
+          </div>
+          <button class="runa-lightbox__nav runa-lightbox__nav--next" type="button" aria-label="Следующее фото">›</button>
+          <figcaption class="runa-lightbox__caption">
+            <span id="runaLightboxAlbum"></span>
+            <span id="runaLightboxCounter"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section class="section" id="contacts">
       <div class="container">
         <div class="section__head reveal">
@@ -588,17 +631,17 @@
           <div class="contacts-info glass-card reveal">
             <div class="contact-item">
               <span class="contact-item__label">Адрес</span>
-              <p class="contact-item__value">Ростов-на-Дону, Ворошиловский, 80</p>
+              <p class="contact-item__value" id="contactAddress">Ростов-на-Дону, Ворошиловский, 80</p>
             </div>
 
             <div class="contact-item">
               <span class="contact-item__label">Телефон</span>
-              <a href="tel:+79336666687" class="contact-item__value contact-item__link">+7 (933) 666-66-87</a>
+              <a href="tel:+79336666687" class="contact-item__value contact-item__link" id="contactPhone">+7 (933) 666-66-87</a>
             </div>
 
             <div class="contact-item">
               <span class="contact-item__label">ВКонтакте</span>
-              <a href="https://vk.ru/runarostov1" target="_blank" rel="noopener noreferrer" class="contact-item__value contact-item__link">vk.ru/runarostov1</a>
+              <a href="https://vk.ru/runarostov1" target="_blank" rel="noopener noreferrer" class="contact-item__value contact-item__link" id="contactVk">vk.ru/runarostov1</a>
             </div>
 
             <div class="contact-item">
@@ -612,9 +655,9 @@
 
           <div class="contacts-map glass-card reveal">
             <iframe
-              class="contacts-map__iframe"
-              title="RUNA на Яндекс.Картах — Ростов-на-Дону, Ворошиловский, 80"
-              src="https://yandex.ru/map-widget/v1/?text=%D0%A0%D0%BE%D1%81%D1%82%D0%BE%D0%B2-%D0%BD%D0%B0-%D0%94%D0%BE%D0%BD%D1%83%2C%20%D0%92%D0%BE%D1%80%D0%BE%D1%88%D0%B8%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%2080&z=16&l=map"
+              class="contacts-map__iframe" id="contactsMapIframe"
+              title="RUNA на Яндекс.Картах — Ворошиловский, 80"
+              src="https://yandex.ru/map-widget/v1/?from=mapframe&ll=39.713988%2C47.234616&mode=search&oid=127196584099&ol=biz&z=17"
               loading="lazy"
               allowfullscreen
             ></iframe>
@@ -643,12 +686,13 @@
         <a href="#prices">Цены</a>
         <a href="#promos">Акции</a>
         <a href="#booking">Бронь</a>
+        <a href="#gallery">Фото</a>
         <a href="#contacts">Контакты</a>
       </nav>
 
       <div class="footer__contacts">
-        <a href="tel:+79336666687">+7 (933) 666-66-87</a>
-        <a href="https://vk.ru/runarostov1" target="_blank" rel="noopener noreferrer">VK: runarostov1</a>
+        <a href="tel:+79336666687" id="footerPhone">+7 (933) 666-66-87</a>
+        <a href="https://vk.ru/runarostov1" target="_blank" rel="noopener noreferrer" id="footerVk">VK: runarostov1</a>
       </div>
     </div>
   </footer>
