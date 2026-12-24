@@ -1,0 +1,51 @@
+{
+  "voroshilovsky": {
+    "name": "Ворошиловский, 80",
+    "address": "Ростов-на-Дону, Ворошиловский, 80",
+    "phone": "+7 (933) 666-66-87",
+    "vk": "https://vk.ru/runarostov1",
+    "map_src": "https://yandex.ru/map-widget/v1/?from=mapframe&ll=39.713988%2C47.234616&mode=search&oid=127196584099&ol=biz&z=17",
+    "gallery_prefix": "v",
+    "gallery_count": 10
+  },
+  "stanislavskogo": {
+    "name": "Станиславского, 132",
+    "address": "Ростов-на-Дону, ул. Станиславского, 132",
+    "phone": "+7 (908) 187-61-61",
+    "vk": "https://vk.ru/runarostov",
+    "map_src": "https://yandex.ru/map-widget/v1/?display-text=Runa&from=mapframe&ll=39.721283%2C47.219324&mode=search&oid=197073601719&ol=biz&sll=39.661213%2C47.254527&sspn=0.380616%2C0.202128&text=chain_id%3A%28109248409451%29&z=17.05",
+    "gallery_prefix": "s",
+    "gallery_count": 10
+  },
+  "smartgamer_url": "#",
+  "promos": [
+    {
+      "title": "Summer Time",
+      "text": "С 7:00 до 13:00 по будням: 1 час — 150 ₽ в Bootcamp / Squad Zone."
+    },
+    {
+      "title": "New User",
+      "text": "Для новых пользователей: ×2 к пополнению от 1000 ₽."
+    },
+    {
+      "title": "Play Girl",
+      "text": "Скидка 20% девушкам на почасовую оплату."
+    },
+    {
+      "title": "Smoke & Play",
+      "text": "Паровой коктейль + 1 час PS5 — второй час в подарок."
+    },
+    {
+      "title": "Happy Day",
+      "text": "В день рождения: ×2 к пополнению от любой суммы или скидка 20% на всю компанию."
+    },
+    {
+      "title": "Top-Up",
+      "text": "Выгодные бонусы при пополнении: 1000+200 / 3000+1000 / 5000+2000 / 10000+×2."
+    },
+    {
+      "title": "Military Time",
+      "text": "Военным и курсантам скидка 50% к пополнению от 1000 ₽."
+    }
+  ]
+}
